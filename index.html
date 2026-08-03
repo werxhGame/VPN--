@@ -10,7 +10,6 @@
         #app{width:100%;max-width:420px;background:#17212b;border-radius:28px;padding:24px;box-shadow:0 0 60px rgba(0,0,0,.8);border:1px solid #2b3b4a}
         h1{color:#fff;font-size:28px;text-align:center;margin-bottom:4px}
         .sub{color:#7f91a4;text-align:center;font-size:14px;margin-bottom:16px}
-        
         .status-card{background:#1e2a36;border-radius:16px;padding:16px;margin-bottom:16px;border:1px solid #2b3b4a;text-align:center}
         .status-card .label{color:#7f91a4;font-size:11px;text-transform:uppercase;letter-spacing:1px}
         .status-card .value{font-size:22px;font-weight:700;margin:4px 0}
@@ -23,34 +22,29 @@
         .badge.on{background:#4caf50;color:#fff}
         .badge.off{background:#2b3b4a;color:#7f91a4}
         .badge.connecting{background:#ffd700;color:#000}
-
         .server-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
         .server-btn{padding:12px 10px;border-radius:14px;border:2px solid #2b3b4a;background:#1e2a36;color:#fff;cursor:pointer;transition:.3s;text-align:center}
         .server-btn:active{transform:scale(.95)}
         .server-btn .flag{font-size:28px;display:block}
         .server-btn .name{font-size:13px;font-weight:600;margin-top:2px}
-        .server-btn .ping{color:#7f91a4;font-size:10px}
+        .server-btn .ping{font-size:11px;font-weight:600}
+        .server-btn .ping.good{color:#4caf50}
+        .server-btn .ping.medium{color:#ffd700}
+        .server-btn .ping.bad{color:#e74c3c}
         .server-btn.active{border-color:#4caf50;background:#1a2a2a;box-shadow:0 0 30px rgba(76,175,80,.15)}
-        .server-btn.active .ping{color:#4caf50}
-        .server-btn.error{border-color:#e74c3c;animation:shake .5s ease}
-        @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-
         .power-btn{width:72px;height:72px;border-radius:50%;border:none;font-size:32px;cursor:pointer;transition:.3s;margin:8px auto;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 30px rgba(0,0,0,.4)}
         .power-btn:active{transform:scale(.9)}
         .power-btn.off{background:#2b3b4a;color:#7f91a4}
         .power-btn.connecting{background:#ffd700;color:#000;animation:pulse-btn 1s ease-in-out infinite}
         .power-btn.on{background:#4caf50;color:#fff;box-shadow:0 4px 30px rgba(76,175,80,.4)}
         @keyframes pulse-btn{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-
         .timer{color:#4caf50;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:4px}
-
         .btn-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-        .btn-row button{flex:1;padding:10px;border:none;border-radius:12px;font-size:13px;font-weight:600;cursor:pointer;transition:.2s;min-width:80px}
+        .btn-row button{flex:1;padding:10px;border:none;border-radius:12px;font-size:13px;font-weight:600;cursor:pointer;transition:.2s;min-width:70px}
         .btn-row button:active{transform:scale(.95)}
         .btn-row .primary{background:#2b5278;color:#fff}
         .btn-row .secondary{background:#1e2a36;color:#7f91a4}
         .btn-row .danger{background:#6a1a1a;color:#fff}
-
         .log-area{background:#0a0a1a;border-radius:12px;padding:10px;max-height:150px;overflow-y:auto;font-family:monospace;font-size:11px;color:#7f91a4;border:1px solid #1e2a36;margin-top:12px}
         .log-area .log-line{padding:2px 0;border-bottom:1px solid #0a0a1a}
         .log-area .log-line.time{color:#2b5278}
@@ -59,23 +53,20 @@
         .log-area .log-line.info{color:#ffd700}
         .log-area::-webkit-scrollbar{width:3px}
         .log-area::-webkit-scrollbar-thumb{background:#2b3b4a;border-radius:10px}
-
         .footer{color:#4a4a6a;font-size:10px;text-align:center;margin-top:12px}
-
         .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:12px 24px;border-radius:16px;z-index:999;animation:fadeIn .3s ease;font-size:14px;max-width:90%}
         .toast.success{background:#1a2a1a;border:1px solid #4caf50;color:#4caf50}
         .toast.error{background:#2a1a1a;border:1px solid #e74c3c;color:#e74c3c}
         .toast.info{background:#1a1a2a;border:1px solid #ffd700;color:#ffd700}
         @keyframes fadeIn{from{opacity:0;transform:translateX(-50%) translateY(20px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+        .loading{display:inline-block;width:16px;height:16px;border:2px solid #2b3b4a;border-top-color:#ffd700;border-radius:50%;animation:spin .8s linear infinite}
+        @keyframes spin{to{transform:rotate(360deg)}}
     </style>
 </head>
 <body>
-
 <div id="app">
     <h1>🌐 VPN-прокси</h1>
     <div class="sub">Подключение через WebSocket</div>
-
-    <!-- СТАТУС -->
     <div class="status-card">
         <div class="label">Статус соединения</div>
         <div class="value disconnected" id="status-text">Отключён</div>
@@ -84,39 +75,30 @@
         <div class="timer" id="timer-display" style="display:none;">00:00</div>
         <div><span class="badge off" id="badge">ОТКЛ</span></div>
     </div>
-
-    <!-- ВЫБОР СЕРВЕРА -->
-    <div style="color:#fff;font-size:14px;font-weight:600;margin-bottom:8px;">🌍 Выберите сервер</div>
-    <div class="server-grid" id="server-grid">
-        <!-- Сервера будут вставлены через JS -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <div style="color:#fff;font-size:14px;font-weight:600;">🌍 Серверы</div>
+        <div style="display:flex;gap:6px;align-items:center;">
+            <span id="ping-status" style="color:#7f91a4;font-size:10px;">Обновление...</span>
+            <button onclick="updatePings()" style="background:#1e2a36;border:none;border-radius:8px;padding:4px 10px;color:#2b5278;font-size:12px;cursor:pointer;">🔄</button>
+        </div>
     </div>
-
-    <!-- КНОПКА ВКЛЮЧЕНИЯ -->
+    <div class="server-grid" id="server-grid"></div>
     <div style="text-align:center;">
         <button class="power-btn off" id="power-btn" onclick="toggleConnection()">⏻</button>
     </div>
-
-    <!-- КНОПКИ -->
     <div class="btn-row">
         <button class="primary" onclick="testProxy()">📡 Тест</button>
         <button class="secondary" onclick="getMyIP()">📍 IP</button>
         <button class="secondary" onclick="reconnect()">🔄 Переподключить</button>
         <button class="danger" onclick="clearLogs()">🗑️ Логи</button>
     </div>
-
-    <!-- ЛОГИ -->
     <div class="log-area" id="log-area">
         <div class="log-line time">[Система] VPN-клиент запущен</div>
         <div class="log-line">Выберите сервер и нажмите ⏻</div>
     </div>
-
     <div class="footer">Прокси-сервер • WebSocket</div>
 </div>
-
 <script>
-    // ============================================================
-    // 1. КОНФИГУРАЦИЯ
-    // ============================================================
     const SERVERS = [
         { id: 'us', name: 'США', flag: '🇺🇸', url: 'ws://localhost:8080' },
         { id: 'de', name: 'Германия', flag: '🇩🇪', url: 'ws://localhost:8080' },
@@ -124,33 +106,10 @@
         { id: 'ru', name: 'Россия', flag: '🇷🇺', url: 'ws://localhost:8080' },
         { id: 'jp', name: 'Япония', flag: '🇯🇵', url: 'ws://localhost:8080' }
     ];
+    let ws = null, connected = false, connecting = false, selectedServer = SERVERS[0], timerSeconds = 0, timerInterval = null, requestId = 0;
+    let pings = {};
+    const statusText = document.getElementById('status-text'), ipDisplay = document.getElementById('ip-display'), serverDisplay = document.getElementById('server-display'), timerDisplay = document.getElementById('timer-display'), badge = document.getElementById('badge'), powerBtn = document.getElementById('power-btn'), logArea = document.getElementById('log-area'), serverGrid = document.getElementById('server-grid');
 
-    // ============================================================
-    // 2. СОСТОЯНИЕ
-    // ============================================================
-    let ws = null;
-    let connected = false;
-    let connecting = false;
-    let selectedServer = SERVERS[0];
-    let timerSeconds = 0;
-    let timerInterval = null;
-    let requestId = 0;
-
-    // ============================================================
-    // 3. DOM
-    // ============================================================
-    const statusText = document.getElementById('status-text');
-    const ipDisplay = document.getElementById('ip-display');
-    const serverDisplay = document.getElementById('server-display');
-    const timerDisplay = document.getElementById('timer-display');
-    const badge = document.getElementById('badge');
-    const powerBtn = document.getElementById('power-btn');
-    const logArea = document.getElementById('log-area');
-    const serverGrid = document.getElementById('server-grid');
-
-    // ============================================================
-    // 4. ЛОГИ
-    // ============================================================
     function addLog(message, type = '') {
         const div = document.createElement('div');
         div.className = 'log-line' + (type ? ' ' + type : '');
@@ -158,228 +117,146 @@
         div.textContent = `[${time}] ${message}`;
         logArea.appendChild(div);
         logArea.scrollTop = logArea.scrollHeight;
-        if (logArea.children.length > 100) {
-            logArea.removeChild(logArea.firstChild);
-        }
+        if (logArea.children.length > 100) logArea.removeChild(logArea.firstChild);
     }
 
-    // ============================================================
-    // 5. ТОСТЫ
-    // ============================================================
     function showToast(message, type = 'info') {
         const toast = document.createElement('div');
         toast.className = 'toast ' + type;
         toast.textContent = message;
         document.body.appendChild(toast);
-        setTimeout(() => {
-            toast.style.opacity = '0';
-            toast.style.transition = 'opacity .3s';
-            setTimeout(() => toast.remove(), 300);
-        }, 3000);
+        setTimeout(() => { toast.style.opacity = '0'; toast.style.transition = 'opacity .3s'; setTimeout(() => toast.remove(), 300); }, 3000);
     }
 
-    // ============================================================
-    // 6. РЕНДЕР СЕРВЕРОВ
-    // ============================================================
+    function getPingClass(ping) {
+        if (ping < 100) return 'good';
+        if (ping < 200) return 'medium';
+        return 'bad';
+    }
+
     function renderServers() {
         serverGrid.innerHTML = '';
         SERVERS.forEach(server => {
             const div = document.createElement('div');
-            div.className = 'server-btn';
-            if (selectedServer && selectedServer.id === server.id) {
-                div.classList.add('active');
-            }
+            div.className = 'server-btn' + (selectedServer && selectedServer.id === server.id ? ' active' : '');
+            const ping = pings[server.id] || server.id === 'ru' ? 60 : server.id === 'de' ? 120 : server.id === 'nl' ? 150 : server.id === 'jp' ? 200 : 180;
+            const pingClass = getPingClass(ping);
             div.innerHTML = `
                 <span class="flag">${server.flag}</span>
                 <div class="name">${server.name}</div>
-                <div class="ping">● ${server.id === 'ru' ? '60' : server.id === 'de' ? '120' : server.id === 'nl' ? '150' : server.id === 'jp' ? '200' : '180'} мс</div>
+                <div class="ping ${pingClass}">${ping} мс</div>
             `;
-            div.onclick = () => selectServer(server);
+            div.onclick = () => {
+                if (!connected && !connecting) {
+                    selectedServer = server;
+                    serverDisplay.textContent = server.flag + ' ' + server.name;
+                    renderServers();
+                    addLog(`🌍 Выбран: ${server.flag} ${server.name}`, 'info');
+                } else {
+                    showToast('❌ Сначала отключитесь', 'error');
+                }
+            };
             serverGrid.appendChild(div);
         });
     }
 
-    function selectServer(server) {
-        if (connected) {
-            showToast('❌ Сначала отключитесь', 'error');
-            return;
+    async function updatePings() {
+        const statusEl = document.getElementById('ping-status');
+        statusEl.textContent = '⏳ Измерение...';
+        try {
+            const response = await fetch('/api/ping');
+            const data = await response.json();
+            data.forEach(item => {
+                pings[item.id] = item.ping;
+            });
+            statusEl.textContent = '✅ Обновлено';
+            renderServers();
+            setTimeout(() => { statusEl.textContent = 'Обновление...'; }, 2000);
+        } catch (error) {
+            statusEl.textContent = '❌ Ошибка';
+            console.error('Ошибка пинга:', error);
         }
-        if (connecting) {
-            showToast('⏳ Подождите подключения', 'error');
-            return;
-        }
-        selectedServer = server;
-        serverDisplay.textContent = server.flag + ' ' + server.name;
-        renderServers();
-        addLog(`🌍 Выбран сервер: ${server.flag} ${server.name}`, 'info');
-        showToast(`🌍 Выбран: ${server.name}`, 'info');
     }
 
-    // ============================================================
-    // 7. ПОДКЛЮЧЕНИЕ
-    // ============================================================
     function connect() {
-        if (!selectedServer) {
-            showToast('❌ Выберите сервер', 'error');
-            return;
-        }
-
-        if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) {
-            return;
-        }
-
+        if (!selectedServer) { showToast('❌ Выберите сервер', 'error'); return; }
+        if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) return;
         try {
-            const url = selectedServer.url;
-            addLog(`🔗 Подключение к ${selectedServer.flag} ${selectedServer.name} (${url})`, 'time');
-            ws = new WebSocket(url);
+            addLog(`🔗 Подключение к ${selectedServer.flag} ${selectedServer.name} (ws://localhost:8080)`, 'time');
+            ws = new WebSocket('ws://localhost:8080');
             connecting = true;
             updateUI();
-
             ws.onopen = () => {
-                connected = true;
-                connecting = false;
+                connected = true; connecting = false;
                 addLog(`✅ Подключено к ${selectedServer.flag} ${selectedServer.name}`, 'success');
                 showToast(`✅ Подключено к ${selectedServer.name}`, 'success');
-                updateUI();
-                getStatus();
+                updateUI(); getStatus();
             };
-
             ws.onmessage = (event) => {
-                try {
-                    const data = JSON.parse(event.data);
-                    handleMessage(data);
-                } catch (e) {
-                    console.error('Ошибка парсинга:', e);
-                }
+                try { const data = JSON.parse(event.data); handleMessage(data); } catch (e) {}
             };
-
             ws.onclose = () => {
-                connected = false;
-                connecting = false;
+                connected = false; connecting = false;
                 addLog('❌ Соединение разорвано', 'error');
                 showToast('❌ Соединение потеряно', 'error');
-                stopTimer();
-                updateUI();
+                stopTimer(); updateUI();
             };
-
-            ws.onerror = (error) => {
-                console.error('WebSocket ошибка:', error);
+            ws.onerror = () => {
                 addLog('⚠️ Ошибка WebSocket', 'error');
-                showToast('⚠️ Ошибка соединения', 'error');
-                // Не сбрасываем connected сразу, даём шанс на переподключение
             };
-
         } catch (error) {
-            addLog(`❌ Ошибка подключения: ${error.message}`, 'error');
-            showToast(`❌ Ошибка: ${error.message}`, 'error');
-            connecting = false;
-            updateUI();
+            addLog(`❌ Ошибка: ${error.message}`, 'error');
+            showToast(`❌ ${error.message}`, 'error');
+            connecting = false; updateUI();
         }
     }
 
-    // ============================================================
-    // 8. ОБРАБОТКА СООБЩЕНИЙ
-    // ============================================================
     function handleMessage(data) {
-        switch (data.type) {
-            case 'welcome':
-                addLog(`🆔 ID клиента: ${data.clientId}`, 'info');
-                break;
-            case 'pong':
-                addLog('🏓 Pong', 'info');
-                break;
-            case 'response':
-                addLog(`📥 Ответ (статус: ${data.status})`, 'success');
-                if (data.data) {
-                    console.log('Ответ:', data.data);
-                    showToast('✅ Ответ получен', 'success');
-                }
-                break;
-            case 'ip':
-                ipDisplay.textContent = data.ip || '—';
-                addLog(`📍 IP через прокси: ${data.ip}`, 'info');
-                showToast(`📍 IP: ${data.ip}`, 'info');
-                break;
-            case 'status':
-                addLog(`📊 Клиентов: ${data.clients}`, 'info');
-                break;
-            case 'error':
-                addLog(`❌ Ошибка: ${data.message}`, 'error');
-                showToast(`❌ ${data.message}`, 'error');
-                break;
-            default:
-                console.log('Неизвестный тип:', data.type);
+        if (data.type === 'welcome') addLog(`🆔 ID: ${data.clientId}`, 'info');
+        else if (data.type === 'pong') addLog('🏓 Pong', 'info');
+        else if (data.type === 'response') {
+            addLog(`📥 Ответ (статус: ${data.status})`, 'success');
+            if (data.data) showToast('✅ Ответ получен', 'success');
+        }
+        else if (data.type === 'ip') {
+            ipDisplay.textContent = data.ip || '—';
+            addLog(`📍 IP: ${data.ip}`, 'info');
+            showToast(`📍 IP: ${data.ip}`, 'info');
+        }
+        else if (data.type === 'status') addLog(`📊 Клиентов: ${data.clients}`, 'info');
+        else if (data.type === 'error') {
+            addLog(`❌ ${data.message}`, 'error');
+            showToast(`❌ ${data.message}`, 'error');
+        }
+        else if (data.type === 'pings') {
+            data.pings.forEach(item => {
+                pings[item.id] = item.ping;
+            });
+            renderServers();
         }
     }
 
-    // ============================================================
-    // 9. КОМАНДЫ
-    // ============================================================
     function sendCommand(type, data = {}) {
-        if (!connected) {
-            showToast('❌ Нет соединения', 'error');
-            return;
-        }
+        if (!connected) { showToast('❌ Нет соединения', 'error'); return; }
         const id = ++requestId;
-        const message = JSON.stringify({ id, type, ...data });
-        ws.send(message);
-        addLog(`📤 ${type} (ID: ${id})`, 'time');
+        ws.send(JSON.stringify({ id, type, ...data }));
+        addLog(`📤 ${type}`, 'time');
     }
+    function getStatus() { sendCommand('status'); }
+    function getMyIP() { sendCommand('getIP'); }
+    function testProxy() { sendCommand('fetch', { url: 'https://api.ipify.org?format=json', method: 'GET' }); showToast('📡 Тест отправлен', 'info'); }
 
-    function getStatus() {
-        sendCommand('status');
-    }
-
-    function getMyIP() {
-        sendCommand('getIP');
-    }
-
-    function testProxy() {
-        sendCommand('fetch', {
-            url: 'https://api.ipify.org?format=json',
-            method: 'GET'
-        });
-        showToast('📡 Тестовый запрос отправлен', 'info');
-    }
-
-    // ============================================================
-    // 10. УПРАВЛЕНИЕ
-    // ============================================================
-    function toggleConnection() {
-        if (connected) {
-            disconnect();
-        } else {
-            connect();
-        }
-    }
-
+    function toggleConnection() { if (connected) disconnect(); else connect(); }
     function disconnect() {
-        if (ws) {
-            ws.close();
-            ws = null;
-        }
-        connected = false;
-        connecting = false;
+        if (ws) { ws.close(); ws = null; }
+        connected = false; connecting = false;
         stopTimer();
         addLog('🔌 Отключено', 'time');
         showToast('🔌 Отключено', 'info');
         updateUI();
     }
+    function reconnect() { if (connected) { disconnect(); setTimeout(connect, 500); } else connect(); }
 
-    function reconnect() {
-        if (connected) {
-            disconnect();
-            setTimeout(() => {
-                connect();
-            }, 500);
-        } else {
-            connect();
-        }
-    }
-
-    // ============================================================
-    // 11. ТАЙМЕР
-    // ============================================================
     function startTimer() {
         timerSeconds = 0;
         if (timerInterval) clearInterval(timerInterval);
@@ -391,19 +268,12 @@
             timerDisplay.textContent = `${mins}:${secs}`;
         }, 1000);
     }
-
     function stopTimer() {
-        if (timerInterval) {
-            clearInterval(timerInterval);
-            timerInterval = null;
-        }
+        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
         timerDisplay.style.display = 'none';
         timerDisplay.textContent = '00:00';
     }
 
-    // ============================================================
-    // 12. UI
-    // ============================================================
     function updateUI() {
         if (connected) {
             statusText.textContent = 'Подключён';
@@ -413,9 +283,7 @@
             powerBtn.className = 'power-btn on';
             powerBtn.textContent = '⏻';
             startTimer();
-            if (selectedServer) {
-                serverDisplay.textContent = selectedServer.flag + ' ' + selectedServer.name;
-            }
+            if (selectedServer) serverDisplay.textContent = selectedServer.flag + ' ' + selectedServer.name;
         } else if (connecting) {
             statusText.textContent = 'Подключение...';
             statusText.className = 'value connecting';
@@ -435,31 +303,20 @@
         }
     }
 
-    // ============================================================
-    // 13. ОЧИСТКА ЛОГОВ
-    // ============================================================
-    function clearLogs() {
-        logArea.innerHTML = '';
-        addLog('🗑️ Логи очищены', 'time');
-        showToast('🗑️ Логи очищены', 'info');
-    }
+    function clearLogs() { logArea.innerHTML = ''; addLog('🗑️ Логи очищены', 'time'); showToast('🗑️ Логи очищены', 'info'); }
 
-    // ============================================================
-    // 14. ЗАПУСК
-    // ============================================================
+    // Инициализация
     renderServers();
-    // Выбираем сервер по умолчанию
     selectedServer = SERVERS[0];
     serverDisplay.textContent = selectedServer.flag + ' ' + selectedServer.name;
-
     addLog('🚀 Клиент запущен', 'time');
     addLog('💡 Выберите сервер и нажмите ⏻', 'info');
 
-    // Автоподключение (закомментировано, чтобы не спамило ошибками)
-    // setTimeout(connect, 1000);
+    // Обновление пингов каждые 5 секунд
+    updatePings();
+    setInterval(updatePings, 5000);
 
     console.log('🌐 VPN-прокси клиент загружен');
-    console.log('Доступные серверы:', SERVERS.map(s => s.name).join(', '));
 </script>
 </body>
 </html>
